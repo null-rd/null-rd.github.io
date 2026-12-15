@@ -11,6 +11,7 @@
 <meta name="keywords" content="null_scan, null_rd, NullSec Labs, auditoria de segurança web, pentest Termux, scanner de vulnerabilidades, SQL Injection, XSS, LFI, OWASP, ferramenta de pentest, Bash, Android">
 <meta name="author" content="null_rd">
 <meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="canonical" href="https://null-rd.github.io/null-scan.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="null_scan: auditoria de segurança web automatizada no Termux">
@@ -33,28 +34,30 @@
 }
 </script>
 <style>
-  :root{--bg:#0d1117;--panel:#11161d;--line:#232b36;--txt:#c9d1d9;--mut:#8b949e;--red:#ff2e2e;--red2:#ff6b6b}
+  :root{--bg:#0d1117;--panel:#11161d;--line:#232b36;--txt:#c9d1d9;--mut:#8b949e;--red:#ff2e2e;--red2:#ff6b6b;--green:#00ff8c;--teal:#00e6c8}
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7}
   .mono{font-family:Consolas,'Courier New',monospace}
   header{position:sticky;top:0;background:rgba(13,17,23,.92);border-bottom:1px solid var(--line)}
   nav{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
-  nav .logo{color:#fff;font-weight:700}
+  nav .logo{color:#fff;font-weight:700;display:flex;align-items:center;gap:10px}
+  nav .logo img{width:32px;height:32px;border-radius:50%;border:1px solid var(--green)}
   nav .logo span{color:var(--red)}
   nav a{color:var(--mut);text-decoration:none;margin-left:16px;font-size:14px}
   main{max-width:900px;margin:auto;padding:36px 20px 60px}
   h1{color:#fff;font-size:clamp(26px,5vw,40px);line-height:1.25;margin-bottom:12px}
   h1 .r{color:var(--red)}
-  .sub{color:var(--red2);font-weight:600;margin-bottom:8px}
+  .sub{color:var(--green);font-weight:600;margin-bottom:8px}
+  .banner{width:100%;border-radius:12px;border:1px solid var(--line);margin:6px 0 22px}
   .meta{color:var(--mut);font-size:14px;margin-bottom:26px}
-  h2{color:#fff;font-size:22px;border-left:4px solid var(--red);padding-left:12px;margin:34px 0 12px}
+  h2{color:#fff;font-size:22px;border-left:4px solid var(--green);padding-left:12px;margin:34px 0 12px}
   p{margin-bottom:14px}
   ul{margin:0 0 14px 20px}
   li{margin-bottom:6px}
   .term{background:#0a0d12;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0;overflow-x:auto}
-  .term .p{color:var(--red)}
+  .term .p{color:var(--green)}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin:16px 0}
-  .btn{display:inline-block;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid var(--red);color:#fff;background:var(--red)}
+  .btn{display:inline-block;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid #00c853;color:#04120a;background:#00c853}
   .btn.ghost{background:var(--panel);border-color:var(--line)}
   a{color:var(--red2)}
   footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--mut);font-size:14px}
@@ -62,13 +65,14 @@
 </head>
 <body>
 <header><nav>
-  <div class="logo mono">null_rd<span>@</span>nullsec<span>:~$</span></div>
+  <div class="logo mono"><img src="raposa.png" alt="Raposa do Vazio — marca da NullSec Labs">null_rd<span>@</span>nullsec<span>:~$</span></div>
   <div><a href="/">Início</a><a href="/#projetos">Projetos</a><a href="/#contato">Contato</a></div>
 </nav></header>
 <main>
   <p class="sub">Ferramenta · NullSec Labs</p>
   <h1>null_scan: auditoria de segurança web automatizada <span class="r">no Termux</span></h1>
   <p class="meta">Por <a href="/">null_rd</a> · Pesquisador de Segurança da Informação e pentester white hat · Atualizado em dezembro de 2026</p>
+  <img class="banner" src="og-image.png" alt="null_rd — NullSec Labs: Raposa do Vazio, o vazio que observa">
 
   <p>A <strong>null_scan</strong> é uma ferramenta de <strong>auditoria de segurança web automatizada</strong> criada por <strong>null_rd</strong>, da <strong>NullSec Labs</strong>, para rodar direto do celular: uma CLI em Bash feita para o <strong>Termux no Android</strong>, sem root e sem depender de um computador. Ela foi construída para transformar uma auditoria web completa — reconhecimento, testes de vulnerabilidade e relatório — em um único comando.</p>
 
