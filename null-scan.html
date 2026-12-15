@@ -49,6 +49,8 @@
   h1 .r{color:var(--green)}
   .sub{color:var(--green);font-weight:600;margin-bottom:8px}
   .banner{width:100%;border-radius:12px;border:1px solid var(--line);margin:6px 0 22px}
+  .author{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+  .author img{width:76px;height:76px;border-radius:50%;border:2px solid var(--green);box-shadow:0 0 18px rgba(0,255,140,.3);flex:none}
   .meta{color:var(--mut);font-size:14px;margin-bottom:26px}
   h2{color:#fff;font-size:22px;border-left:4px solid var(--green);padding-left:12px;margin:34px 0 12px}
   p{margin-bottom:14px}
@@ -112,7 +114,11 @@
   </div>
 
   <h2>Sobre o autor</h2>
-  <p><strong>null_rd</strong> é o pseudônimo operacional da <strong>NullSec Labs</strong>: pesquisador de Segurança da Informação e pentester white hat especializado em segurança ofensiva em aplicações web, OWASP Top 10 e automação de auditorias. Conheça o perfil completo, o arsenal de ferramentas e os outros projetos:</p>
+  <div class="author">
+    <img src="raposa.png" alt="Raposa do Vazio — mascote da NullSec Labs">
+    <p style="margin:0"><strong>null_rd</strong> é o pseudônimo operacional da <strong>NullSec Labs</strong>: pesquisador de Segurança da Informação e pentester white hat especializado em segurança ofensiva em aplicações web, OWASP Top 10 e automação de auditorias. <em>O vazio que observa — caça falhas, sem virar vilão.</em></p>
+  </div>
+  <p style="margin-top:16px">Conheça o perfil completo, o arsenal de ferramentas e os outros projetos:</p>
   <p><a class="btn ghost" href="/">Conhecer null_rd e a NullSec Labs</a> <a class="btn ghost" href="https://github.com/null-rd" target="_blank" rel="noopener">GitHub</a></p>
 </main>
 <footer>
