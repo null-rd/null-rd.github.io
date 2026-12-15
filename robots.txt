@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://null-rd.github.io/sitemap.xml

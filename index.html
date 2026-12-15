@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>null_rd — Pentester Web | NullSec Labs</title>
+<meta name="description" content="null_rd é o pseudônimo operacional da NullSec Labs: pesquisador de Segurança da Informação e pentester white hat especializado em segurança ofensiva em aplicações web, OWASP Top 10, testes de intrusão autorizados e auditoria de segurança com Termux. Criador da ferramenta null_scan.">
+<meta name="keywords" content="null_rd, null-rd, NullSec Labs, pentester, pentest web, segurança da informação, white hat, OWASP Top 10, Termux, auditoria de segurança, null_scan, testes de intrusão, ethical hacking, Brasil">
+<meta name="author" content="null_rd">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://null-rd.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="null_rd — Pentester Web | NullSec Labs">
+<meta property="og:description" content="Pesquisador de Segurança da Informação e pentester white hat. Segurança ofensiva em aplicações web, OWASP Top 10 e auditoria com Termux. Criador da null_scan.">
+<meta property="og:url" content="https://null-rd.github.io/">
+<meta property="og:image" content="https://null-rd.github.io/og-image.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="null_rd — Pentester Web | NullSec Labs">
+<meta name="twitter:description" content="Pentester white hat especializado em segurança ofensiva em aplicações web. OWASP Top 10, Termux e auditoria de segurança.">
+<meta name="twitter:image" content="https://null-rd.github.io/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "null_rd",
+  "alternateName": "null-rd",
+  "url": "https://null-rd.github.io/",
+  "image": "https://null-rd.github.io/og-image.png",
+  "jobTitle": "Pesquisador de Segurança da Informação e Pentester (White Hat)",
+  "description": "null_rd é o pseudônimo operacional da NullSec Labs: pesquisador de Segurança da Informação e pentester white hat especializado em segurança ofensiva em aplicações web, OWASP Top 10, testes de intrusão autorizados e auditoria de segurança com Termux.",
+  "worksFor": { "@type": "Organization", "name": "NullSec Labs" },
+  "knowsAbout": ["Pentest Web", "OWASP Top 10", "Segurança Ofensiva", "Auditoria de Segurança", "Termux", "Testes de Intrusão", "Análise de Vulnerabilidades"],
+  "sameAs": [
+    "https://github.com/null-rd",
+    "https://www.linkedin.com/in/null-rd",
+    "https://www.instagram.com/null_rdsec"
+  ]
+}
+</script>
+<style>
+  :root{--bg:#0d1117;--panel:#11161d;--line:#232b36;--txt:#c9d1d9;--mut:#8b949e;--red:#ff2e2e;--red2:#ff6b6b}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.65}
+  .mono{font-family:'Cascadia Code',Consolas,'Courier New',monospace}
+  header{position:sticky;top:0;background:rgba(13,17,23,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+  nav{max-width:980px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+  nav .logo{color:#fff;font-weight:700;font-size:18px}
+  nav .logo span{color:var(--red)}
+  nav a{color:var(--mut);text-decoration:none;margin-left:18px;font-size:14px}
+  nav a:hover{color:#fff}
+  main{max-width:980px;margin:auto;padding:0 20px 60px}
+  .hero{padding:56px 0 30px;text-align:center}
+  .hero img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:2px solid var(--red);box-shadow:0 0 32px rgba(255,46,46,.35)}
+  h1{font-size:clamp(30px,6vw,52px);color:#fff;margin:18px 0 6px}
+  h1 .r{color:var(--red)}
+  .role{color:var(--red2);font-size:clamp(15px,3vw,19px);font-weight:600}
+  .term{max-width:760px;margin:28px auto 0;background:#0a0d12;border:1px solid var(--line);border-radius:10px;text-align:left;overflow:hidden}
+  .term .bar{background:var(--panel);padding:9px 14px;display:flex;gap:7px;align-items:center}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .term .body{padding:16px 18px;font-size:14.5px;min-height:150px}
+  .term .p{color:var(--red)}
+  .cur{display:inline-block;width:8px;height:16px;background:var(--red);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .btns{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);color:#fff;background:var(--panel)}
+  .btn.red{background:var(--red);border-color:var(--red)}
+  .btn:hover{filter:brightness(1.15)}
+  section{margin-top:56px}
+  h2{color:#fff;font-size:clamp(21px,4vw,28px);border-left:4px solid var(--red);padding-left:12px;margin-bottom:16px}
+  h2 .cmd{color:var(--red);font-family:Consolas,monospace;font-size:.82em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .card h3{color:#fff;margin-bottom:8px;font-size:18px}
+  .card a{color:var(--red2);text-decoration:none;font-weight:600}
+  .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--mut)}
+  .tag b{color:#fff;font-weight:600}
+  ul.ethics{list-style:none}
+  ul.ethics li{padding:8px 0;border-bottom:1px solid var(--line)}
+  ul.ethics li b{color:var(--red)}
+  .quote{font-size:19px;color:#fff;text-align:center;padding:26px 10px;border:1px dashed var(--line);border-radius:10px;background:var(--panel)}
+  footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;color:var(--mut);font-size:14px}
+  footer a{color:var(--red2);text-decoration:none}
+  @media(max-width:640px){nav a{margin-left:12px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <div class="logo mono">null_rd<span>@</span>nullsec<span>:~$</span></div>
+    <div>
+      <a href="#sobre">Sobre</a><a href="#arsenal">Arsenal</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <img src="og-image.png" alt="null_rd — NullSec Labs: figura encapuzada em círculo geométrico">
+    <h1>null_rd <span class="r">|</span> NullSec Labs</h1>
+    <p class="role">Pesquisador de Segurança da Informação · Pentester Web (White Hat)</p>
+    <div class="term mono">
+      <div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span style="margin-left:8px;color:#8b949e;font-size:12px">nullsec — terminal</span></div>
+      <div class="body" id="termbody"></div>
+    </div>
+    <div class="btns">
+      <a class="btn red" href="https://github.com/null-rd" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/null-rd" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://www.instagram.com/null_rdsec" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+
+  <section id="sobre">
+    <h2><span class="cmd">$ whoami</span> — Sobre null_rd</h2>
+    <p><strong>null_rd</strong> é o pseudônimo operacional por trás da <strong>NullSec Labs</strong>: pesquisador de Segurança da Informação e pentester white hat especializado em <strong>segurança ofensiva em aplicações web</strong>.</p>
+    <p style="margin-top:12px">Minha atuação combina reconhecimento, exploração ética e auditoria técnica para mapear superfícies de ataque, validar vulnerabilidades com prova de conceito e entregar relatórios claros, com evidências e plano de correção. Trabalho com foco em <strong>OWASP Top 10</strong>, testes de intrusão autorizados e automação de auditorias — inclusive com ferramentas próprias, como a <strong>null_scan</strong>, construída para rodar direto do Termux no Android.</p>
+    <p style="margin-top:12px">A missão é simples: encontrar a falha antes que ela vire problema — e reportar do jeito certo.</p>
+  </section>
+
+  <section id="arsenal">
+    <h2><span class="cmd">$ arsenal --list</span> — Ferramentas e especialidades</h2>
+    <div class="grid">
+      <div class="card"><h3>Segurança ofensiva web</h3><p>Testes de intrusão em aplicações web, análise de vulnerabilidades e exploração ética com prova de conceito.</p>
+        <div class="tags"><span class="tag"><b>OWASP Top 10</b></span><span class="tag">SQL Injection</span><span class="tag">XSS</span><span class="tag">LFI</span><span class="tag">Open Redirect</span></div></div>
+      <div class="card"><h3>Ferramentas</h3><p>Arsenal de auditoria e reconhecimento usado no dia a dia dos testes.</p>
+        <div class="tags"><span class="tag"><b>Burp Suite</b></span><span class="tag"><b>SQLMap</b></span><span class="tag"><b>Nmap</b></span><span class="tag">cURL</span><span class="tag">Tor/Torsocks</span><span class="tag">Bash/Shell</span></div></div>
+      <div class="card"><h3>Plataforma</h3><p>Operação e laboratório direto do celular, sem depender de desktop.</p>
+        <div class="tags"><span class="tag"><b>Linux (Termux)</b></span><span class="tag"><b>Android</b></span><span class="tag">Redes</span><span class="tag">Automação</span></div></div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <h2><span class="cmd">$ missoes --ativas</span> — Projetos</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>null_scan</h3>
+        <p>Ferramenta de auditoria de segurança web automatizada para Termux: CLI em Bash com relatórios em HTML, JSON e Markdown, prova de conceito, nota de segurança de 0 a 100 e instruções de correção. Detecta SQL Injection, XSS, LFI, Open Redirect e muito mais.</p>
+        <p style="margin-top:10px"><a href="https://github.com/null-rd/null_scan" target="_blank" rel="noopener">Ver no GitHub →</a></p>
+      </div>
+      <div class="card">
+        <h3>Termux-Pentest-Lab</h3>
+        <p>Laboratório de pentest no Termux: ambiente, ferramentas e estudos práticos de segurança ofensiva ética direto do Android.</p>
+        <p style="margin-top:10px"><a href="https://github.com/null-rd/Termux-Pentest-Lab" target="_blank" rel="noopener">Ver no GitHub →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="etica">
+    <h2><span class="cmd">$ etica --codigo</span> — Código de ética</h2>
+    <ul class="ethics">
+      <li><b>01.</b> Testar somente com autorização expressa do dono do sistema.</li>
+      <li><b>02.</b> Reportar vulnerabilidades de forma responsável, com evidência e correção.</li>
+      <li><b>03.</b> Nunca explorar uma falha para ganho pessoal ou dano a terceiros.</li>
+      <li><b>04.</b> Conhecimento de segurança serve para proteger — sem virar vilão.</li>
+    </ul>
+    <p class="quote" style="margin-top:20px">“A falha que eu encontro hoje é o vazamento que não acontece amanhã.”</p>
+  </section>
+
+  <section id="contato">
+    <h2><span class="cmd">$ contato --abrir</span> — Contato</h2>
+    <p>Para acompanhar os projetos, estudos e ferramentas da NullSec Labs:</p>
+    <div class="btns" style="justify-content:flex-start">
+      <a class="btn red" href="https://github.com/null-rd" target="_blank" rel="noopener">github.com/null-rd</a>
+      <a class="btn" href="https://www.linkedin.com/in/null-rd" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://www.instagram.com/null_rdsec" target="_blank" rel="noopener">Instagram @null_rdsec</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <p class="mono">null_rd@nullsec:~$ exit 0 — missão cumprida, sem dano colateral.</p>
+  <p style="margin-top:8px">© <span id="yr"></span> null_rd · NullSec Labs · Brasil</p>
+</footer>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const lines=[
+ '<span class="p">null_rd@nullsec:~$</span> ./boot --mode=hunter',
+ '[OK] recon ............ online',
+ '[OK] arsenal .......... loaded',
+ '[OK] etica ............ ativa',
+ '<span class="p">&gt;</span> cacando vulnerabilidades...',
+ '<span class="p">&gt;</span> sem virar vilao.'
+];
+const body=document.getElementById('termbody');let li=0;
+function typeLine(){
+  if(li>=lines.length){body.innerHTML+='<span class="cur"></span>';return}
+  const div=document.createElement('div');body.appendChild(div);
+  const raw=lines[li];let ci=0;const plain=raw.replace(/<[^>]+>/g,'');
+  (function tick(){ci++;div.innerHTML=raw.slice(0,raw.length-(plain.length-ci))+'<span class="cur"></span>';
+    if(ci<plain.length)setTimeout(tick,18);else{div.innerHTML=raw;li++;setTimeout(typeLine,240)}})();
+}
+typeLine();
+</script>
+</body>
+</html>
