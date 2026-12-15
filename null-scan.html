@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="tE0Y9JjL7jnsgPBdT1RdLcQ75PS9nqmHhL9toFyiDUs">
+<title>null_scan: auditoria de segurança web automatizada no Termux | null_rd</title>
+<meta name="description" content="Conheça a null_scan, ferramenta de auditoria de segurança web automatizada criada por null_rd (NullSec Labs): CLI em Bash para Termux que detecta SQL Injection, XSS, LFI e Open Redirect, com relatórios em HTML, JSON e Markdown, prova de conceito e nota de segurança de 0 a 100.">
+<meta name="keywords" content="null_scan, null_rd, NullSec Labs, auditoria de segurança web, pentest Termux, scanner de vulnerabilidades, SQL Injection, XSS, LFI, OWASP, ferramenta de pentest, Bash, Android">
+<meta name="author" content="null_rd">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://null-rd.github.io/null-scan.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="null_scan: auditoria de segurança web automatizada no Termux">
+<meta property="og:description" content="CLI em Bash para Termux que audita aplicações web: SQL Injection, XSS, LFI, Open Redirect, relatórios com prova de conceito e nota de segurança. Por null_rd, NullSec Labs.">
+<meta property="og:url" content="https://null-rd.github.io/null-scan.html">
+<meta property="og:image" content="https://null-rd.github.io/og-image.png">
+<meta property="og:locale" content="pt_BR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "null_scan",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Android (Termux), Linux",
+  "description": "Ferramenta de auditoria de segurança web automatizada para Termux: CLI em Bash com relatórios em HTML, JSON e Markdown, prova de conceito, nota de segurança de 0 a 100 e instruções de correção. Detecta SQL Injection, XSS, LFI, Open Redirect e outras vulnerabilidades OWASP.",
+  "url": "https://null-rd.github.io/null-scan.html",
+  "downloadUrl": "https://github.com/null-rd/null_scan",
+  "author": { "@type": "Person", "name": "null_rd", "url": "https://null-rd.github.io/" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+}
+</script>
+<style>
+  :root{--bg:#0d1117;--panel:#11161d;--line:#232b36;--txt:#c9d1d9;--mut:#8b949e;--red:#ff2e2e;--red2:#ff6b6b}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7}
+  .mono{font-family:Consolas,'Courier New',monospace}
+  header{position:sticky;top:0;background:rgba(13,17,23,.92);border-bottom:1px solid var(--line)}
+  nav{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+  nav .logo{color:#fff;font-weight:700}
+  nav .logo span{color:var(--red)}
+  nav a{color:var(--mut);text-decoration:none;margin-left:16px;font-size:14px}
+  main{max-width:900px;margin:auto;padding:36px 20px 60px}
+  h1{color:#fff;font-size:clamp(26px,5vw,40px);line-height:1.25;margin-bottom:12px}
+  h1 .r{color:var(--red)}
+  .sub{color:var(--red2);font-weight:600;margin-bottom:8px}
+  .meta{color:var(--mut);font-size:14px;margin-bottom:26px}
+  h2{color:#fff;font-size:22px;border-left:4px solid var(--red);padding-left:12px;margin:34px 0 12px}
+  p{margin-bottom:14px}
+  ul{margin:0 0 14px 20px}
+  li{margin-bottom:6px}
+  .term{background:#0a0d12;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0;overflow-x:auto}
+  .term .p{color:var(--red)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin:16px 0}
+  .btn{display:inline-block;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid var(--red);color:#fff;background:var(--red)}
+  .btn.ghost{background:var(--panel);border-color:var(--line)}
+  a{color:var(--red2)}
+  footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><nav>
+  <div class="logo mono">null_rd<span>@</span>nullsec<span>:~$</span></div>
+  <div><a href="/">Início</a><a href="/#projetos">Projetos</a><a href="/#contato">Contato</a></div>
+</nav></header>
+<main>
+  <p class="sub">Ferramenta · NullSec Labs</p>
+  <h1>null_scan: auditoria de segurança web automatizada <span class="r">no Termux</span></h1>
+  <p class="meta">Por <a href="/">null_rd</a> · Pesquisador de Segurança da Informação e pentester white hat · Atualizado em dezembro de 2026</p>
+
+  <p>A <strong>null_scan</strong> é uma ferramenta de <strong>auditoria de segurança web automatizada</strong> criada por <strong>null_rd</strong>, da <strong>NullSec Labs</strong>, para rodar direto do celular: uma CLI em Bash feita para o <strong>Termux no Android</strong>, sem root e sem depender de um computador. Ela foi construída para transformar uma auditoria web completa — reconhecimento, testes de vulnerabilidade e relatório — em um único comando.</p>
+
+  <h2>O que a null_scan faz</h2>
+  <p>Em uma varredura, a null_scan mapeia a superfície de ataque do alvo e executa testes automatizados das principais classes de vulnerabilidade de aplicações web, com foco no <strong>OWASP Top 10</strong>:</p>
+  <ul>
+    <li><strong>SQL Injection</strong> com testes multi-DBMS e confirmação por prova de conceito;</li>
+    <li><strong>XSS</strong> (Cross-Site Scripting) em múltiplos contextos, com payloads reais;</li>
+    <li><strong>LFI</strong> (Local File Inclusion), incluindo testes com wrappers;</li>
+    <li><strong>Open Redirect</strong> e <strong>Host Header Injection</strong>;</li>
+    <li>Correção de falsos positivos com linha de base Soft 404;</li>
+    <li>Crawler inteligente via sitemap e robots.txt;</li>
+    <li>Fingerprint de CMS (WordPress, Joomla, Drupal, OpenCart, Shopify) com alertas de CVE contextuais;</li>
+    <li>Análise de JavaScript em busca de chaves expostas e extração de arquivos sensíveis como .DS_Store;</li>
+    <li>Fuzzing expandido e checagem de subdomínios comuns.</li>
+  </ul>
+
+  <h2>Relatórios com prova de conceito e nota de segurança</h2>
+  <p>Encontrar a falha é só metade do trabalho. A null_scan entrega relatórios em <strong>HTML, JSON e Markdown</strong>, cada achado com <strong>prova de conceito (PoC)</strong> reproduzível, uma <strong>nota de segurança de 0 a 100</strong> ponderada por severidade e <strong>instruções de correção</strong> para cada vulnerabilidade — o formato que um pentester precisa para reportar de forma responsável e que um desenvolvedor consegue corrigir sem adivinhar.</p>
+
+  <h2>Como instalar e usar</h2>
+  <p>A instalação é direta no Termux:</p>
+  <div class="term mono">
+    <div><span class="p">$</span> git clone https://github.com/null-rd/null_scan.git</div>
+    <div><span class="p">$</span> cd null_scan</div>
+    <div><span class="p">$</span> ./null_scan.sh --help</div>
+  </div>
+  <p>A ferramenta inclui opções como <span class="mono">--delay</span> para controlar o ritmo das requisições durante a auditoria e exportação multi-formato dos resultados. O código-fonte completo, a documentação e as versões estão no GitHub:</p>
+  <p><a class="btn" href="https://github.com/null-rd/null_scan" target="_blank" rel="noopener">Ver a null_scan no GitHub</a></p>
+
+  <h2>Por que pentest no Termux?</h2>
+  <p>A maioria das ferramentas de auditoria web assume um desktop Linux. A null_scan parte de outra premissa: o laboratório de pentest pode estar no bolso. Rodando no Termux, ela permite auditar aplicações web de qualquer lugar, com o mesmo rigor de testes — e foi desenvolvida dentro do <a href="https://github.com/null-rd/Termux-Pentest-Lab" target="_blank" rel="noopener">Termux-Pentest-Lab</a>, o laboratório de estudos de segurança ofensiva da NullSec Labs.</p>
+
+  <h2>Uso ético</h2>
+  <div class="card">
+    <p>A null_scan é uma ferramenta de <strong>segurança defensiva</strong>: deve ser usada somente em sistemas próprios ou com <strong>autorização expressa</strong> do dono do sistema. Vulnerabilidades encontradas devem ser reportadas de forma responsável. Caçar falhas, sem virar vilão.</p>
+  </div>
+
+  <h2>Sobre o autor</h2>
+  <p><strong>null_rd</strong> é o pseudônimo operacional da <strong>NullSec Labs</strong>: pesquisador de Segurança da Informação e pentester white hat especializado em segurança ofensiva em aplicações web, OWASP Top 10 e automação de auditorias. Conheça o perfil completo, o arsenal de ferramentas e os outros projetos:</p>
+  <p><a class="btn ghost" href="/">Conhecer null_rd e a NullSec Labs</a> <a class="btn ghost" href="https://github.com/null-rd" target="_blank" rel="noopener">GitHub</a></p>
+</main>
+<footer>
+  <p class="mono">null_rd@nullsec:~$ exit 0 — missão cumprida, sem dano colateral.</p>
+  <p style="margin-top:8px">© 2026 null_rd · NullSec Labs · Brasil</p>
+</footer>
+</body>
+</html>
