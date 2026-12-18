@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="tE0Y9JjL7jnsgPBdT1RdLcQ75PS9nqmHhL9toFyiDUs">
+<title>null_rd reportou exposição de dados à Unicamp — e foi corrigida | NullSec Labs</title>
+<meta name="description" content="Pesquisador brasileiro reportou Directory Listing com notas fiscais expostas em sistema ligado à Unicamp (universidade estadual). CSIRT e CERT.br acionados; correção confirmada em 21 dias. Entenda a falha e como corrigir.">
+<meta name="keywords" content="null_rd, NullSec Labs, Unicamp, CSIRT, CERT.br, directory listing, divulgação responsável, pentester, auditoria de segurança de site, exposição de dados">
+<meta name="author" content="null_rd">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="canonical" href="https://null-rd.github.io/caso-unicamp-divulgacao-responsavel.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reportei uma exposição de dados à Unicamp. 21 dias depois, corrigiram.">
+<meta property="og:description" content="Caso real de divulgação responsável: Directory Listing expunha notas fiscais e relatórios financeiros. Reporte ao CSIRT Unicamp e ao CERT.br; correção confirmada com 403. Por null_rd, NullSec Labs.">
+<meta property="og:url" content="https://null-rd.github.io/caso-unicamp-divulgacao-responsavel.html">
+<meta property="og:image" content="https://null-rd.github.io/caso-unicamp-capa.png">
+<meta property="og:locale" content="pt_BR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "null_rd reportou exposição de dados à Unicamp — e foi corrigida",
+  "description": "Caso real de divulgação responsável: Directory Listing com notas fiscais expostas em sistema ligado à Unicamp. CSIRT e CERT.br acionados; correção confirmada em 21 dias.",
+  "url": "https://null-rd.github.io/caso-unicamp-divulgacao-responsavel.html",
+  "image": "https://null-rd.github.io/caso-unicamp-capa.png",
+  "datePublished": "2026-12-18",
+  "author": { "@type": "Person", "name": "null_rd", "url": "https://null-rd.github.io/" },
+  "publisher": { "@type": "Organization", "name": "NullSec Labs" }
+}
+</script>
+<style>
+  :root{--bg:#0d1117;--panel:#11161d;--line:#232b36;--txt:#c9d1d9;--mut:#8b949e;--green:#00ff8c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7}
+  .mono{font-family:Consolas,'Courier New',monospace}
+  header{position:sticky;top:0;background:rgba(13,17,23,.92);border-bottom:1px solid var(--line)}
+  nav{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+  nav .logo{color:#fff;font-weight:700;display:flex;align-items:center;gap:10px}
+  nav .logo img{width:32px;height:32px;border-radius:50%;border:1px solid var(--green)}
+  nav .logo span{color:var(--green)}
+  nav a{color:var(--mut);text-decoration:none;margin-left:16px;font-size:14px}
+  main{max-width:900px;margin:auto;padding:36px 20px 60px}
+  h1{color:#fff;font-size:clamp(26px,5vw,40px);line-height:1.25;margin-bottom:12px}
+  h1 .r{color:var(--green)}
+  .sub{color:var(--green);font-weight:600;margin-bottom:8px}
+  .banner{width:100%;border-radius:12px;border:1px solid var(--line);margin:6px 0 22px}
+  .author{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+  .author img{width:76px;height:76px;border-radius:50%;border:2px solid var(--green);box-shadow:0 0 18px rgba(0,255,140,.3);flex:none}
+  .meta{color:var(--mut);font-size:14px;margin-bottom:26px}
+  h2{color:#fff;font-size:22px;border-left:4px solid var(--green);padding-left:12px;margin:34px 0 12px}
+  p{margin-bottom:14px}
+  ul{margin:0 0 14px 20px}
+  li{margin-bottom:6px}
+  .term{background:#0a0d12;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0;overflow-x:auto}
+  .term .p{color:var(--green)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin:16px 0}
+  .timeline{border-left:3px solid var(--green);margin:16px 0 16px 8px;padding-left:22px}
+  .timeline p{margin-bottom:12px}
+  .timeline b{color:#fff}
+  .btn{display:inline-block;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid #00c853;color:#04120a;background:#00c853}
+  .btn.ghost{background:rgba(0,255,140,.10);color:#00ff8c;border:1px solid #00ff8c}
+  a{color:var(--green)}
+  footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><nav>
+  <div class="logo mono"><img src="raposa.png" alt="Raposa do Vazio — marca da NullSec Labs">null_rd<span>@</span>nullsec<span>:~$</span></div>
+  <div><a href="/">Início</a><a href="/#projetos">Projetos</a><a href="/#contato">Contato</a></div>
+</nav></header>
+<main>
+  <p class="sub">Caso real · Divulgação responsável · NullSec Labs</p>
+  <h1>Reportei uma exposição de dados à Unicamp. <span class="r">21 dias depois, corrigiram.</span></h1>
+  <p class="meta">Por <a href="/">null_rd</a> · Pesquisador de Segurança da Informação e pentester white hat · 18 de dezembro de 2026</p>
+  <img class="banner" src="caso-unicamp-capa.png" alt="Caso real: exposição de dados reportada à Unicamp e corrigida em 21 dias — null_rd, NullSec Labs">
+
+  <p>Eu encontrei <strong>arquivos fiscais abertos na internet</strong>, sem nenhuma senha. Reportei do jeito certo, com sigilo total, para quem podia corrigir. Vinte e um dias depois, a porta fechou: o CSIRT da <strong>Unicamp</strong> confirmou a correção e meu reteste retornou <strong>403 Forbidden</strong>. Este artigo conta o caso completo — sem expor nenhum dado de terceiros — e explica a falha para que você possa fechar a mesma porta no seu servidor.</p>
+
+  <h2>O que eu encontrei</h2>
+  <p>Durante uma pesquisa de rotina em infraestruturas públicas, identifiquei uma falha de <strong>Directory Listing</strong> (listagem de diretórios) em um sistema de logística ligado à operação da Unicamp — a Universidade Estadual de Campinas — operado pela empresa RV Ímola. O servidor web estava configurado para <strong>listar o conteúdo de uma pasta pública</strong> para qualquer visitante, sem autenticação.</p>
+  <p>Na prática, quem abrisse o endereço via um índice com pastas de <strong>notas fiscais eletrônicas (XMLs)</strong>, <strong>relatórios financeiros (PDFs)</strong> e <strong>logs do sistema</strong>. Não era preciso ser hacker: bastava o link. Por isso este artigo não mostra nenhum nome de arquivo, pasta ou print da listagem antiga — o objetivo é fechar exposições, não espalhar dados.</p>
+  <p>Para confirmar que a exposição era real, acessei apenas a listagem e baixei <strong>um único arquivo de amostra</strong>, sem explorar a falha, sem modificar nada e sem compartilhar os dados. Esse arquivo foi deletado por mim após a confirmação, como registrei no reporte. Prova mínima, dano zero: é assim que um pentester white hat trabalha.</p>
+
+  <h2>Linha do tempo do caso</h2>
+  <div class="timeline">
+    <p><b>26/11/2026 — O reporte.</b> Enviei o alerta de segurança ao CSIRT Unicamp e à RV Ímola, com os detalhes técnicos da falha, vídeo de prova e a recomendação de correção imediata: desabilitar o <span class="mono">Options Indexes</span> no Apache ou remover a pasta pública do diretório web. Comprometi-me a manter sigilo total até a correção.</p>
+    <p><b>27/11/2026 — Primeira resposta.</b> O CSIRT Unicamp agradeceu a colaboração e informou que encaminharia o problema à empresa responsável para verificar a configuração.</p>
+    <p><b>09/12/2026 — Escalonamento ao CERT.br.</b> Como a exposição continuava aberta, notifiquei o CERT.br — o Grupo de Resposta a Incidentes de Segurança nacional, mantido pelo NIC.br — pedindo a notificação formal à empresa e à hospedagem.</p>
+    <p><b>10/12/2026 — CERT.br em ação.</b> O CERT.br respondeu que estava repassando a notificação aos contatos responsáveis pelo domínio, para análise e medidas cabíveis.</p>
+    <p><b>17/12/2026 — O follow-up.</b> Vinte e um dias após o reporte inicial, a listagem ainda respondia. Enviei um follow-up a todas as partes juntas — CERT.br, CSIRT Unicamp, RV Ímola e contatos do domínio — reiterando a correção imediata e registrando o prazo de 90 dias da divulgação responsável.</p>
+    <p><b>17/12/2026 — Correção confirmada.</b> No mesmo dia, o CSIRT Unicamp respondeu: <em>"Informamos que a vulnerabilidade foi corrigida."</em> Retestei o endereço e o acesso retornou <strong>403 Forbidden</strong> — exposição encerrada. Enviei o e-mail de encerramento agradecendo, confirmando o reteste e avisando que publicaria este relato técnico, sem nenhum dado de terceiros.</p>
+  </div>
+
+  <h2>O que é Directory Listing e por que é perigoso</h2>
+  <p>Directory Listing é um comportamento do servidor web: quando uma pasta não tem página inicial, o servidor gera automaticamente um <strong>índice com todos os arquivos daquela pasta</strong> e entrega para qualquer visitante. É um recurso pensado para desenvolvimento — em produção, vira uma vitrine de arquivos internos.</p>
+  <p>O perigo é direto: backups, planilhas, notas fiscais, documentos de clientes e arquivos de configuração ficam acessíveis para quem tiver o link — e robôs varrem a internet procurando exatamente esse tipo de índice. Para uma empresa, isso significa vazamento de dados, risco de golpe com documentos reais e problema com a LGPD.</p>
+
+  <h2>Como corrigir no seu servidor</h2>
+  <p>A correção é simples e leva minutos. No <strong>Apache</strong>, desabilite a listagem no arquivo de configuração ou no <span class="mono">.htaccess</span>:</p>
+  <div class="term mono">
+    <div><span class="p"># Apache — desliga a listagem de diretórios</span></div>
+    <div>Options -Indexes</div>
+  </div>
+  <p>No <strong>Nginx</strong>, garanta que o autoindex esteja desligado:</p>
+  <div class="term mono">
+    <div><span class="p"># Nginx — autoindex desligado (padrão)</span></div>
+    <div>autoindex off;</div>
+  </div>
+  <p>E complete a defesa com três cuidados:</p>
+  <ul>
+    <li><strong>Tire pastas sensíveis do diretório público</strong> — arquivos internos não devem viver onde o servidor web entrega conteúdo;</li>
+    <li><strong>Revise os logs de acesso</strong> do período em que a pasta esteve aberta, para saber se alguém acessou os arquivos;</li>
+    <li><strong>Reteste depois de corrigir</strong> — o endereço da pasta deve retornar 403 ou 404, nunca a lista de arquivos.</li>
+  </ul>
+
+  <h2>Divulgação responsável: como eu trabalho</h2>
+  <div class="card">
+    <p>Este caso seguiu o processo que aplico em todo trabalho: <strong>permissão primeiro, prova mínima, sigilo até corrigir</strong>. Encontrei a falha sem invadir nada; reportei a quem podia corrigir, com prazo de 90 dias; escalei ao CERT.br quando não houve correção; e só publiquei este relato depois da correção confirmada, sem nenhum dado de terceiros. Caçar falhas, sem virar vilão.</p>
+  </div>
+  <p>Se você mantém um site, uma loja ou um sistema, a pergunta que fica é: <strong>o seu servidor também lista o que não devia?</strong> É exatamente esse tipo de exposição que uma auditoria de segurança encontra antes de um atacante.</p>
+
+  <h2>Quer saber se o seu site está seguro?</h2>
+  <p>Sou <strong>null_rd</strong>, pentester web white hat da <strong>NullSec Labs</strong>. Faço a auditoria de segurança do seu site e te mando um <strong>relatório grátis de 1 página</strong> com o que encontrei — sem rodar nada sem a sua permissão. Para conhecer meu trabalho, veja a <a href="/null-scan.html">null_scan, minha ferramenta de auditoria web para Termux</a>, e meu perfil no <a href="https://github.com/null-rd" target="_blank" rel="noopener">GitHub</a>.</p>
+  <p><a class="btn" href="https://www.instagram.com/null_rdsec/" target="_blank" rel="noopener">Chamar no direct — @null_rdsec</a> <a class="btn ghost" href="/null-scan.html">Conhecer a null_scan</a></p>
+
+  <h2>Sobre o autor</h2>
+  <div class="author">
+    <img src="raposa.png" alt="Raposa do Vazio — mascote da NullSec Labs">
+    <p style="margin:0"><strong>null_rd</strong> é o pseudônimo operacional da <strong>NullSec Labs</strong>: pesquisador de Segurança da Informação e pentester white hat especializado em segurança web, OWASP Top 10 e automação de auditorias. Concluiu o CS50 Cybersecurity de Harvard e criou a null_scan. <em>O vazio que observa — caça falhas, sem virar vilão.</em></p>
+  </div>
+</main>
+<footer>
+  <p class="mono">null_rd@nullsec:~$ exit 0 — missão cumprida, sem dano colateral.</p>
+  <p style="margin-top:8px">© 2026 null_rd · NullSec Labs · Brasil</p>
+</footer>
+</body>
+</html>
