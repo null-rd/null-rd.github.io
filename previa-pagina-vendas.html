@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NullSec Labs — Auditoria de Segurança para Sites | Nota de 0 a 100</title>
+<meta name="description" content="Auditoria de segurança para sites com permissão primeiro: nota de 0 a 100, relatório grátis de 1 página, plano de correção e reteste. NullSec Labs — caça falhas, sem virar vilão.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#04120a">
+
+<style>
+:root{
+  --bg:#030a06; --bg2:#07170d; --card:#0a1f12; --card2:#0d2a18;
+  --verde:#2bff88; --verde-escuro:#0e5c2e; --texto:#eafff2; --suave:#b9e8c9;
+  --linha:rgba(43,255,136,.28); --raio:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--texto);line-height:1.6;font-size:17px}
+::selection{background:var(--verde);color:#02150a}
+a{color:var(--verde)}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px;border-radius:6px}
+.pular{position:absolute;left:-9999px;top:0;background:var(--verde);color:#02150a;padding:12px 18px;font-weight:700;z-index:99}
+.pular:focus{left:12px;top:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* Topo */
+header{position:sticky;top:0;z-index:50;background:rgba(3,10,6,.94);border-bottom:1px solid var(--linha);backdrop-filter:blur(8px)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--texto);font-weight:800;font-size:1.15rem;letter-spacing:.5px}
+.logo small{display:block;font-weight:400;font-size:.72rem;color:var(--suave);letter-spacing:2px;text-transform:uppercase}
+.logo svg{width:44px;height:44px;flex:none}
+nav ul{display:flex;gap:22px;list-style:none;align-items:center}
+nav a{color:var(--texto);text-decoration:none;font-size:.98rem;padding:10px 4px}
+nav a:hover{color:var(--verde)}
+.menu-btn{display:none;background:var(--card);color:var(--texto);border:1px solid var(--linha);border-radius:10px;padding:12px 16px;font-size:1rem;cursor:pointer;min-height:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--verde);color:#02150a;font-weight:800;text-decoration:none;padding:15px 26px;border-radius:12px;min-height:52px;border:2px solid var(--verde);transition:transform .15s ease,background .15s ease;text-align:center}
+.btn:hover{background:#7dffb8;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--verde)}
+.btn-ghost:hover{background:rgba(43,255,136,.12);color:var(--verde)}
+.btn-pequeno{padding:11px 18px;min-height:48px;font-size:.95rem}
+/* Hero */
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(43,255,136,.22),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgba(43,255,136,.12),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--linha);padding:64px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.selo{display:inline-block;border:1px solid var(--linha);color:var(--verde);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:rgba(43,255,136,.07)}
+h1{font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.12;margin:20px 0 16px}
+h1 .destaque{color:var(--verde)}
+.hero p.lead{font-size:1.15rem;color:var(--suave);max-width:34em}
+.hero p.lead strong{color:var(--texto)}
+.slogan{font-size:1.05rem;font-weight:700;color:var(--verde);letter-spacing:.5px;margin-top:18px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.garantias{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;list-style:none}
+.garantias li{border:1px solid var(--linha);border-radius:10px;padding:9px 14px;font-size:.9rem;color:var(--suave);background:rgba(43,255,136,.05)}
+.garantias li strong{color:var(--texto)}
+/* Painel da raposa / nota */
+.painel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--linha);border-radius:var(--raio);padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.painel-topo{display:flex;align-items:center;gap:18px;border-bottom:1px dashed var(--linha);padding-bottom:20px;margin-bottom:20px}
+.raposa{width:110px;height:110px;flex:none;filter:drop-shadow(0 0 18px rgba(43,255,136,.45))}
+.painel-topo h2{font-size:1.25rem;line-height:1.3}
+.painel-topo p{color:var(--suave);font-size:.95rem}
+.nota-linha{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.medidor{--p:84;width:150px;height:150px;flex:none;border-radius:50%;background:conic-gradient(var(--verde) calc(var(--p)*1%),rgba(43,255,136,.14) 0);display:grid;place-items:center}
+.medidor span{width:116px;height:116px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font-weight:800;font-size:1.7rem;color:var(--verde);line-height:1.1}
+.medidor span small{display:block;font-size:.7rem;color:var(--suave);font-weight:600;letter-spacing:1px}
+.checks{list-style:none;display:grid;gap:10px;font-size:.98rem}
+.checks li::before{content:"✓";color:var(--verde);font-weight:800;margin-right:10px}
+.painel-nota{margin-top:18px;font-size:.9rem;color:var(--suave);border-top:1px dashed var(--linha);padding-top:16px}
+/* Seções */
+section{padding:70px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.kicker{color:var(--verde);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.82rem}
+h2.titulo{font-size:clamp(1.7rem,3.6vw,2.3rem);line-height:1.2;margin:10px 0 12px}
+.intro{color:var(--suave);max-width:42em;margin-bottom:36px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:var(--raio);padding:26px}
+.card h3{font-size:1.18rem;margin-bottom:10px;color:var(--texto)}
+.card p{color:var(--suave);font-size:.99rem}
+.numero{width:46px;height:46px;border-radius:12px;background:rgba(43,255,136,.12);border:1px solid var(--linha);color:var(--verde);font-weight:800;font-size:1.2rem;display:grid;place-items:center;margin-bottom:16px}
+.icone{font-size:1.7rem;margin-bottom:12px}
+/* Prova */
+.prova{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center}
+.prova-nota{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--linha);border-radius:var(--raio);padding:32px;text-align:center}
+.prova-nota .grande{font-size:4.2rem;font-weight:800;color:var(--verde);line-height:1}
+.prova-nota .de{color:var(--suave);font-size:1.1rem}
+.barra{height:14px;border-radius:999px;background:rgba(43,255,136,.14);margin:22px 0 10px;overflow:hidden}
+.barra i{display:block;height:100%;width:84%;background:linear-gradient(90deg,var(--verde-escuro),var(--verde));border-radius:999px}
+.prova-nota p{color:var(--suave);font-size:.95rem}
+/* Preços */
+.preco-card{position:relative;display:flex;flex-direction:column}
+.preco-card.destaque{border:2px solid var(--verde);background:linear-gradient(180deg,var(--card2),var(--card))}
+.etiqueta{position:absolute;top:-14px;right:22px;background:var(--verde);color:#02150a;font-weight:800;font-size:.8rem;padding:6px 14px;border-radius:999px;letter-spacing:.5px}
+.valor{font-size:2rem;font-weight:800;color:var(--verde);margin:12px 0 4px;line-height:1.15}
+.valor small{font-size:.95rem;color:var(--suave);font-weight:600}
+.inclui{list-style:none;display:grid;gap:11px;margin:20px 0 26px;color:var(--suave);font-size:.99rem}
+.inclui li::before{content:"✓";color:var(--verde);font-weight:800;margin-right:10px}
+.preco-card .btn{margin-top:auto}
+.obs{color:var(--suave);font-size:.93rem;margin-top:22px;max-width:46em}
+/* FAQ */
+details{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:6px 22px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700;padding:16px 0;font-size:1.05rem;list-style:none;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--verde);float:right;font-size:1.3rem;font-weight:800}
+details[open] summary::after{content:"–"}
+details p{color:var(--suave);padding:0 0 18px}
+/* CTA final */
+.cta-final{background:radial-gradient(700px 340px at 50% -20%,rgba(43,255,136,.25),transparent 65%),linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--linha);border-radius:22px;padding:48px 30px;text-align:center}
+.cta-final h2{font-size:clamp(1.6rem,3.4vw,2.2rem);margin-bottom:12px}
+.cta-final p{color:var(--suave);max-width:38em;margin:0 auto 26px}
+.cta-final .passos-dm{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;list-style:none}
+.cta-final .passos-dm li{border:1px solid var(--linha);border-radius:10px;padding:10px 16px;font-size:.93rem;background:rgba(3,10,6,.5)}
+footer{border-top:1px solid var(--linha);padding:34px 0 44px;color:var(--suave);font-size:.93rem}
+.rodape{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.revelar{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.revelar.visivel{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.revelar{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:900px){
+  .hero-grid,.prova{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg2);flex-direction:column;align-items:stretch;padding:16px 20px 22px;border-bottom:1px solid var(--linha);gap:6px}
+  nav ul.aberto{display:flex}
+  nav a{display:block;padding:13px 6px}
+  .menu-btn{display:block}
+  header{position:relative}
+  .hero{padding:44px 0 54px}
+  section{padding:52px 0}
+  .ctas .btn{flex:1 1 100%}
+  .painel-topo{flex-direction:column;text-align:center}
+  .nota-linha{justify-content:center}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header>
+  <div class="wrap topo">
+    <a class="logo" href="#inicio" aria-label="NullSec Labs — início">
+      <img src="arte-raposa.png" alt="Raposa do Vazio — NullSec Labs" style="width:100%;max-width:420px;border-radius:24px;display:block;margin:0 auto">
+      <span>NullSec Labs<small>o vazio que observa</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuLista">☰ Menu</button>
+    <nav aria-label="Navegação principal">
+      <ul id="menuLista">
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#prova">Prova real</a></li>
+        <li><a href="#precos">Preços</a></li>
+        <li><a href="#faq">Perguntas</a></li>
+        <li><a class="btn btn-pequeno" href="https://instagram.com/null_rdsec" target="_blank" rel="noopener noreferrer">Relatório grátis</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<!-- HERO -->
+<section class="hero" id="inicio" style="padding-top:64px">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="selo">Auditoria de segurança para sites</span>
+      <h1>Caça falhas.<br><span class="destaque">Sem virar vilão.</span></h1>
+      <p class="lead">Seu site pode estar com a porta aberta — e você nem sabe. A NullSec Labs verifica a segurança do <strong>seu</strong> site, com a sua permissão, e entrega uma <strong>nota de 0 a 100</strong> e um <strong>relatório grátis de 1 página</strong>, em linguagem simples.</p>
+      <p class="slogan">NullSec Labs — o vazio que observa.</p>
+      <div class="ctas">
+        <a class="btn" href="https://instagram.com/null_rdsec" target="_blank" rel="noopener noreferrer">Pedir relatório grátis no Instagram</a>
+        <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
+      </div>
+      <ul class="garantias">
+        <li><strong>Permissão primeiro</strong>, sempre</li>
+        <li><strong>Nunca</strong> pedimos sua senha</li>
+        <li>Nota clara de <strong>0 a 100</strong></li>
+        <li>Sem invasão: verificação <strong>passiva</strong></li>
+      </ul>
+    </div>
+    <aside class="painel" aria-label="Exemplo de resultado de auditoria">
+      <div class="painel-topo">
+        <img src="arte-raposa.png" alt="Raposa do Vazio — NullSec Labs" style="width:100%;max-width:420px;border-radius:24px;display:block;margin:0 auto">
+        <div>
+          <h2>A Raposa do Vazio observa o que você não vê</h2>
+          <p>Configurações invisíveis que protegem — ou expõem — o seu site e os dados dos seus clientes.</p>
+        </div>
+      </div>
+      <div class="nota-linha">
+        <div class="medidor" aria-hidden="true"><span><b id="notaHero">84</b><small>DE 100</small></span></div>
+        <ul class="checks">
+          <li>Nota de segurança de 0 a 100</li>
+          <li>Achados explicados sem “tecniquês”</li>
+          <li>O que corrigir primeiro, em ordem</li>
+          <li>Reteste depois da correção</li>
+        </ul>
+      </div>
+      <p class="painel-nota">Exemplo real de entrega: caso Unicamp, nota <strong style="color:var(--verde)">84/100</strong>. Veja os detalhes na seção <a href="#prova">Prova real</a>.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="wrap">
+    <p class="kicker">Como funciona</p>
+    <h2 class="titulo">Três passos. Sem senha, sem invasão, sem enrolação.</h2>
+    <p class="intro">A auditoria é uma verificação passiva: lemos apenas o que o seu site já mostra publicamente para qualquer visitante — como as instruções de segurança que ele envia ao navegador. Nada é invadido, nada é derrubado.</p>
+    <div class="grid3">
+      <article class="card revelar">
+        <div class="numero" aria-hidden="true">1</div>
+        <h3>Permissão primeiro, sempre</h3>
+        <p>Você confirma que o site é seu ou que tem permissão do dono. Essa autorização fica registrada antes de qualquer verificação. <strong style="color:var(--texto)">Nunca pedimos senha, token ou chave.</strong></p>
+      </article>
+      <article class="card revelar">
+        <div class="numero" aria-hidden="true">2</div>
+        <h3>Verificação e nota de 0 a 100</h3>
+        <p>Analisamos as proteções do site e resumimos tudo numa nota única, de 0 a 100. Você entende na hora se está bem protegido ou se há buracos abertos.</p>
+      </article>
+      <article class="card revelar">
+        <div class="numero" aria-hidden="true">3</div>
+        <h3>Relatório grátis de 1 página</h3>
+        <p>Você recebe 1 página com a nota, os principais achados e o próximo passo — de graça e sem compromisso. Se quiser, seguimos para a auditoria completa com plano de correção.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VERIFICAMOS -->
+<section class="alt" id="verificamos">
+  <div class="wrap">
+    <p class="kicker">O que verificamos</p>
+    <h2 class="titulo">As proteções que o golpe adora encontrar desligadas</h2>
+    <p class="intro">São ajustes técnicos que a maioria dos donos de site nunca viu — mas que fazem diferença contra clone de site, roubo de dados e páginas falsas com o seu nome.</p>
+    <div class="grid3">
+      <article class="card revelar"><div class="icone" aria-hidden="true">🛡️</div><h3>Headers de segurança</h3><p>São instruções que o site envia ao navegador dizendo como se proteger. Se faltam, o navegador fica sem ordens — e o site, mais exposto.</p></article>
+      <article class="card revelar"><div class="icone" aria-hidden="true">🔒</div><h3>Certificado e cadeado (TLS)</h3><p>É o cadeado do navegador: garante que a conversa entre o cliente e o seu site é privada. Verificamos se está válido e por quanto tempo.</p></article>
+      <article class="card revelar"><div class="icone" aria-hidden="true">🖼️</div><h3>Proteção anti-clique falso</h3><p>Impede que criminosos coloquem o seu site dentro de uma página falsa para enganar o clique do cliente (o chamado clickjacking).</p></article>
+      <article class="card revelar"><div class="icone" aria-hidden="true">🧱</div><h3>Política de conteúdo (CSP)</h3><p>Uma lista de regras que diz o que pode rodar na sua página. Bem feita, ela bloqueia código malicioso injetado por terceiros.</p></article>
+      <article class="card revelar"><div class="icone" aria-hidden="true">👀</div><h3>Tecnologia exposta</h3><p>Quando o site anuncia demais como foi feito, facilita a vida de quem procura falhas conhecidas. Apontamos o que está vazando.</p></article>
+      <article class="card revelar"><div class="icone" aria-hidden="true">⚖️</div><h3>Dados de clientes e LGPD</h3><p>Site inseguro pode expor dados de clientes e virar problema com a LGPD, a lei brasileira de proteção de dados. Mostramos os riscos técnicos em linguagem simples.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PROVA REAL -->
+<section id="prova">
+  <div class="wrap prova">
+    <div class="prova-nota revelar" aria-label="Nota do caso Unicamp: 84 de 100">
+      <p class="kicker">Caso Unicamp</p>
+      <p class="grande"><span id="notaProva">84</span><span class="de">/100</span></p>
+      <div class="barra" aria-hidden="true"><i></i></div>
+      <p>Nota de segurança obtida na auditoria de referência da Unicamp.</p>
+    </div>
+    <div>
+      <p class="kicker">Prova real</p>
+      <h2 class="titulo">Nota 84/100: bom — e ainda assim, com o que melhorar</h2>
+      <p class="intro" style="margin-bottom:18px">Na auditoria do caso Unicamp, o resultado foi <strong style="color:var(--texto)">84 de 100</strong>. É assim que trabalhamos: a nota mostra o que já está bem feito e, ao mesmo tempo, aponta com clareza o que falta corrigir — sem exagero e sem esconder nada.</p>
+      <ul class="checks" style="margin-bottom:24px">
+        <li>Nota única e fácil de acompanhar ao longo do tempo</li>
+        <li>Achados organizados por prioridade: o mais urgente primeiro</li>
+        <li>Explicação simples de cada problema e de como corrigir</li>
+        <li>Reteste para confirmar que a correção funcionou</li>
+      </ul>
+      <a class="btn btn-ghost" href="https://instagram.com/null_rdsec" target="_blank" rel="noopener noreferrer">Quero a nota do meu site</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSPARÊNCIA -->
+<section class="alt" id="transparencia">
+  <div class="wrap">
+    <p class="kicker">Transparência NullSec</p>
+    <h2 class="titulo">A gente também vigia a própria casa</h2>
+    <p class="intro">Nosso próprio site, <strong style="color:var(--texto)">null-rd.github.io</strong>, está sob monitoramento contínuo da NullSec: nota atual <strong style="color:var(--texto)">62/100</strong> (checagem de 21/12/2026), certificado válido por mais 68 dias e site no ar. Segurança não é foto, é filme: a nota muda, e é por isso que o monitoramento existe — para você saber na hora quando algo sai do lugar.</p>
+  </div>
+</section>
+
+<!-- PREÇOS -->
+<section id="precos">
+  <div class="wrap">
+    <p class="kicker">Preços</p>
+    <h2 class="titulo">Preço fechado, sem surpresa</h2>
+    <p class="intro">Comece pelo relatório grátis de 1 página. Se fizer sentido, avance para a auditoria completa ou para o monitoramento mensal.</p>
+    <div class="grid2">
+      <article class="card preco-card destaque revelar">
+        <span class="etiqueta">Mais pedido</span>
+        <h3>Auditoria completa</h3>
+        <p class="valor">R$ 297 a R$ 497 <small>pagamento único</small></p>
+        <p>O valor varia conforme o tamanho e a complexidade do site — você sabe o preço exato antes de fechar.</p>
+        <ul class="inclui">
+          <li>Nota de segurança de 0 a 100</li>
+          <li>Relatório completo, em linguagem simples</li>
+          <li>Plano de correção passo a passo, por prioridade</li>
+          <li><strong style="color:var(--texto)">Reteste incluído</strong> depois que você corrigir</li>
+          <li>Sem pedir senha: verificação passiva e autorizada</li>
+        </ul>
+        <a class="btn" href="https://instagram.com/null_rdsec" target="_blank" rel="noopener noreferrer">Pedir auditoria no Instagram</a>
+      </article>
+      <article class="card preco-card revelar">
+        <h3>Monitoramento contínuo</h3>
+        <p class="valor">R$ 147 <small>por mês</small></p>
+        <p>Para quem já corrigiu e quer continuar protegido: a Raposa fica de olho no seu site o tempo todo.</p>
+        <ul class="inclui">
+          <li>Nota de segurança acompanhada mês a mês</li>
+          <li>Alerta se o certificado (cadeado) estiver vencendo</li>
+          <li>Aviso se o site sair do ar ou perder proteções</li>
+          <li>Resumo simples do que mudou e do que fazer</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://instagram.com/null_rdsec" target="_blank" rel="noopener noreferrer">Quero monitoramento</a>
+      </article>
+    </div>
+    <p class="obs">O relatório grátis de 1 página não tem custo nem compromisso: é a sua nota e os principais achados. A auditoria completa aprofunda a análise, entrega o plano de correção detalhado e inclui o reteste que confirma se as correções funcionaram.</p>
+  </div>
+</section>
+
+<!-- PARA QUEM É -->
+<section class="alt" id="para-quem">
+  <div class="wrap">
+    <p class="kicker">Para quem é</p>
+    <h2 class="titulo">Feito para quem tem site — e não tem equipe de TI</h2>
+    <div class="grid3" style="margin-top:30px">
+      <article class="card revelar"><div class="icone" aria-hidden="true">🏪</div><h3>Lojas e pequenos negócios</h3><p>Seu site recebe pedidos e dados de clientes? Uma falha pode virar golpe com o seu nome — como clone de site e Pix falso.</p></article>
+      <article class="card revelar"><div class="icone" aria-hidden="true">💼</div><h3>Profissionais e serviços</h3><p>Advogados, clínicas, escritórios e prestadores que dependem da confiança do cliente e precisam cuidar dos dados que recebem.</p></article>
+      <article class="card revelar"><div class="icone" aria-hidden="true">🌐</div><h3>Quem fez o site e nunca revisou</h3><p>Site pronto há meses ou anos, sem ninguém olhar a segurança desde então. A auditoria mostra exatamente onde você está.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <p class="kicker">Perguntas frequentes</p>
+    <h2 class="titulo">Antes de pedir, tire a dúvida</h2>
+    <div style="margin-top:30px;max-width:820px">
+      <details>
+        <summary>Vocês vão invadir ou derrubar meu site?</summary>
+        <p>Não. A auditoria é uma verificação passiva: lemos apenas o que o site já mostra publicamente a qualquer visitante. Nada é invadido, derrubado ou alterado. E tudo só acontece com a sua permissão registrada — permissão primeiro, sempre.</p>
+      </details>
+      <details>
+        <summary>Preciso passar a senha do meu site?</summary>
+        <p>Não, nunca. Não pedimos senha, token ou chave em nenhuma etapa. Se alguém pedir isso em nosso nome, desconfie: não somos nós.</p>
+      </details>
+      <details>
+        <summary>O que é a nota de 0 a 100?</summary>
+        <p>É um resumo simples da segurança do seu site: quanto maior, mais proteções estão ativas e bem configuradas. Junto com a nota, você recebe a lista do que está bom e do que precisa de correção, em ordem de prioridade.</p>
+      </details>
+      <details>
+        <summary>O relatório grátis é grátis mesmo?</summary>
+        <p>Sim. É 1 página com a sua nota, os principais achados e o próximo passo recomendado — sem custo e sem compromisso. A auditoria completa (R$ 297 a R$ 497) é opcional e aprofunda a análise, com plano de correção e reteste.</p>
+      </details>
+      <details>
+        <summary>Vocês corrigem os problemas para mim?</summary>
+        <p>Entregamos o plano de correção passo a passo, escrito para você ou para quem cuida do seu site aplicar. Depois da correção, fazemos o reteste (já incluído na auditoria completa) para confirmar que a nota subiu de verdade.</p>
+      </details>
+      <details>
+        <summary>Posso pedir auditoria de um site que não é meu?</summary>
+        <p>Só com permissão do dono. A NullSec não audita nem testa site de terceiros sem autorização — essa é a nossa trava ética: caça falhas, sem virar vilão.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL / CONTATO -->
+<section id="contato" style="padding-top:10px">
+  <div class="wrap">
+    <div class="cta-final revelar">
+      <img src="arte-raposa.png" alt="Raposa do Vazio — NullSec Labs" style="width:100%;max-width:420px;border-radius:24px;display:block;margin:0 auto">
+      <h2>Descubra a nota do seu site — de graça</h2>
+      <p>Chame a NullSec Labs no Instagram e peça o relatório grátis de 1 página. Leva menos de um minuto para começar.</p>
+      <ol class="passos-dm">
+        <li>1. Abra o Instagram <strong>@null_rdsec</strong></li>
+        <li>2. Mande a palavra <strong>AUDITORIA</strong> no direct</li>
+        <li>3. Confirme: “o site é meu, pode auditar”</li>
+      </ol>
+      <a class="btn" href="https://instagram.com/null_rdsec" target="_blank" rel="noopener noreferrer">Falar com a NullSec no Instagram</a>
+      <p style="margin-top:18px;font-size:.92rem">@null_rdsec · Permissão primeiro, sempre · Nunca pedimos sua senha</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap rodape">
+    <p><strong style="color:var(--texto)">NullSec Labs</strong> (null_rd) — o vazio que observa.<br>Caça falhas, sem virar vilão.</p>
+    <p><a href="https://instagram.com/null_rdsec" target="_blank" rel="noopener noreferrer">Instagram @null_rdsec</a> · <a href="#como-funciona">Como funciona</a> · <a href="#precos">Preços</a></p>
+    <p>© <span id="ano">2026</span> NullSec Labs. Auditorias apenas com autorização do dono do site.</p>
+  </div>
+</footer>
+
+<script>
+// Menu do celular
+var btn = document.getElementById('menuBtn');
+var lista = document.getElementById('menuLista');
+btn.addEventListener('click', function () {
+  var aberto = lista.classList.toggle('aberto');
+  btn.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+});
+lista.addEventListener('click', function (e) {
+  if (e.target.tagName === 'A') { lista.classList.remove('aberto'); btn.setAttribute('aria-expanded', 'false'); }
+});
+// Ano automático
+document.getElementById('ano').textContent = new Date().getFullYear();
+// Animação suave ao rolar + contagem da nota 84
+function contarNota(el) {
+  if (!el || el.dataset.feito) return;
+  el.dataset.feito = '1';
+  var alvo = 84, atual = 0;
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduz) { el.textContent = alvo; return; }
+  var t = setInterval(function () {
+    atual += 2;
+    if (atual >= alvo) { atual = alvo; clearInterval(t); }
+    el.textContent = atual;
+  }, 24);
+}
+var obs = new IntersectionObserver(function (entradas) {
+  entradas.forEach(function (en) {
+    if (en.isIntersecting) {
+      en.target.classList.add('visivel');
+      var n = en.target.querySelector('#notaProva');
+      if (n) contarNota(n);
+      obs.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.revelar').forEach(function (el) { obs.observe(el); });
+contarNota(document.getElementById('notaHero'));
+</script>
+</body>
+</html>
