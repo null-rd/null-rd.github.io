@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="tE0Y9JjL7jnsgPBdT1RdLcQ75PS9nqmHhL9toFyiDUs">
+<title>Como testar a segurança do seu site pelo celular com Termux e null_scan | null_rd</title>
+<meta name="description" content="Audite a segurança do seu site pelo celular: null_scan no Termux, varredura com permissão, nota de 0 a 100 e correção passo a passo. NullSec Labs.">
+<meta name="keywords" content="testar segurança do site, auditoria de segurança web, null_scan, Termux, pentest pelo celular, scanner de vulnerabilidades, nota de segurança, null_rd, NullSec Labs, OWASP">
+<meta name="author" content="null_rd">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="canonical" href="https://null-rd.github.io/testar-seguranca-site-celular-termux.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Como testar a segurança do seu site pelo celular com Termux e null_scan">
+<meta property="og:description" content="Auditoria web completa do bolso: instale, rode com permissão, leia a nota de 0 a 100 e corrija. Passo a passo da NullSec Labs.">
+<meta property="og:url" content="https://null-rd.github.io/testar-seguranca-site-celular-termux.html">
+<meta property="og:image" content="https://null-rd.github.io/og-image.png">
+<meta property="og:locale" content="pt_BR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Como testar a segurança do seu site pelo celular com Termux e null_scan",
+  "description": "Passo a passo para auditar a segurança do seu próprio site pelo celular usando a null_scan no Termux: instalação, varredura com permissão, leitura da nota de 0 a 100 e correção dos achados.",
+  "url": "https://null-rd.github.io/testar-seguranca-site-celular-termux.html",
+  "author": { "@type": "Person", "name": "null_rd", "url": "https://null-rd.github.io/" },
+  "step": [
+    { "@type": "HowToStep", "name": "Confirme a permissão", "text": "Teste somente sites seus ou com autorização expressa do dono. Sem permissão, não rode a varredura." },
+    { "@type": "HowToStep", "name": "Instale a null_scan no Termux", "text": "No Termux, clone o repositório oficial da null_scan no GitHub e entre na pasta da ferramenta." },
+    { "@type": "HowToStep", "name": "Rode a varredura", "text": "Execute a null_scan contra o seu site usando a opção de ritmo controlado para não sobrecarregar o servidor." },
+    { "@type": "HowToStep", "name": "Leia a nota e o relatório", "text": "A ferramenta entrega uma nota de segurança de 0 a 100 e um relatório com prova de conceito e instruções de correção para cada achado." },
+    { "@type": "HowToStep", "name": "Corrija e reteste", "text": "Corrija os achados por severidade, rode a varredura de novo e confirme que a nota subiu." }
+  ]
+}
+</script>
+<style>
+  :root{--bg:#0d1117;--panel:#11161d;--line:#232b36;--txt:#c9d1d9;--mut:#8b949e;--red:#ff2e2e;--red2:#ff6b6b;--green:#00ff8c;--teal:#00e6c8}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7}
+  .mono{font-family:Consolas,'Courier New',monospace}
+  header{position:sticky;top:0;background:rgba(13,17,23,.92);border-bottom:1px solid var(--line)}
+  nav{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+  nav .logo{color:#fff;font-weight:700;display:flex;align-items:center;gap:10px}
+  nav .logo img{width:32px;height:32px;border-radius:50%;border:1px solid var(--green)}
+  nav .logo span{color:var(--green)}
+  nav a{color:var(--mut);text-decoration:none;margin-left:16px;font-size:14px}
+  main{max-width:900px;margin:auto;padding:36px 20px 60px}
+  h1{color:#fff;font-size:clamp(26px,5vw,40px);line-height:1.25;margin-bottom:12px}
+  h1 .r{color:var(--green)}
+  .sub{color:var(--green);font-weight:600;margin-bottom:8px}
+  .banner{width:100%;border-radius:12px;border:1px solid var(--line);margin:6px 0 22px}
+  .author{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+  .author img{width:76px;height:76px;border-radius:50%;border:2px solid var(--green);box-shadow:0 0 18px rgba(0,255,140,.3);flex:none}
+  .meta{color:var(--mut);font-size:14px;margin-bottom:26px}
+  h2{color:#fff;font-size:22px;border-left:4px solid var(--green);padding-left:12px;margin:34px 0 12px}
+  p{margin-bottom:14px}
+  ul,ol{margin:0 0 14px 20px}
+  li{margin-bottom:6px}
+  .term{background:#0a0d12;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0;overflow-x:auto}
+  .term .p{color:var(--green)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin:16px 0}
+  .btn{display:inline-block;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid #00c853;color:#04120a;background:#00c853}
+  .btn.ghost{background:rgba(0,255,140,.10);color:#00ff8c;border:1px solid #00ff8c}
+  a{color:var(--green)}
+  footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><nav>
+  <div class="logo mono"><img src="raposa.png" alt="Raposa do Vazio — marca da NullSec Labs">null_rd<span>@</span>nullsec<span>:~$</span></div>
+  <div><a href="/">Início</a><a href="/#projetos">Projetos</a><a href="/#contato">Contato</a></div>
+</nav></header>
+<main>
+  <p class="sub">Tutorial · NullSec Labs</p>
+  <h1>Como testar a segurança do seu site <span class="r">pelo celular</span> com Termux e null_scan</h1>
+  <p class="meta">Por <a href="/">null_rd</a> · Pesquisador de Segurança da Informação e pentester white hat · Dezembro de 2026</p>
+  <img class="banner" src="og-image.png" alt="null_rd — NullSec Labs: Raposa do Vazio, o vazio que observa">
+
+  <p>Você não precisa de um computador para descobrir se o seu site está exposto. Com um celular Android, o <strong>Termux</strong> e a <strong>null_scan</strong> — a ferramenta de auditoria web da <strong>NullSec Labs</strong> — dá para rodar uma varredura completa, receber uma <strong>nota de segurança de 0 a 100</strong> e um relatório com prova de conceito e instruções de correção. Neste passo a passo, eu mostro o caminho inteiro, do zero até a correção.</p>
+
+  <h2>Passo 0 — Permissão primeiro, sempre</h2>
+  <div class="card">
+    <p>Teste <strong>somente sites seus</strong> ou com <strong>autorização expressa do dono</strong>. Auditoria sem permissão não é defesa — é invasão. Na NullSec Labs, nenhuma checagem roda antes do dono autorizar. Se o site não é seu, peça a autorização por escrito antes de qualquer comando.</p>
+  </div>
+
+  <h2>Passo 1 — Instale a null_scan no Termux</h2>
+  <p>Abra o Termux e clone o repositório oficial:</p>
+  <div class="term mono">
+    <div><span class="p">$</span> git clone https://github.com/null-rd/null_scan.git</div>
+    <div><span class="p">$</span> cd null_scan</div>
+    <div><span class="p">$</span> ./null_scan.sh --help</div>
+  </div>
+  <p>O <span class="mono">--help</span> mostra todas as opções da ferramenta. Sem root, sem computador: é uma CLI em Bash feita para rodar no Android.</p>
+
+  <h2>Passo 2 — Rode a varredura no seu site</h2>
+  <p>Com a permissão confirmada, execute a auditoria contra o seu próprio site. A opção <span class="mono">--delay</span> controla o ritmo das requisições para não sobrecarregar o servidor durante o teste:</p>
+  <div class="term mono">
+    <div><span class="p">$</span> cd ~/null_scan</div>
+    <div><span class="p">$</span> ./null_scan.sh https://seusite.com.br --delay 1</div>
+  </div>
+  <p>Durante a varredura, a null_scan mapeia a superfície do site e testa as principais classes de vulnerabilidade web do <strong>OWASP Top 10</strong> — incluindo SQL Injection, XSS, LFI e Open Redirect — com confirmação por prova de conceito e correção de falsos positivos.</p>
+  <figure style="margin:16px 0"><img src="nullscan-rodando.jpg" alt="null_scan v35.0 rodando no Termux contra o site null-rd.github.io, com delay de 1 segundo" style="width:100%;max-width:520px;border-radius:12px;border:1px solid var(--line)"><figcaption style="color:var(--mut);font-size:13px;margin-top:8px">A null_scan v35.0 rodando no meu Termux contra o meu próprio site — captura real, sem edição.</figcaption></figure>
+
+  <h2>Passo 3 — Leia a nota e o relatório</h2>
+  <p>Ao final, a ferramenta entrega:</p>
+  <ul>
+    <li><strong>Nota de segurança de 0 a 100</strong>, ponderada pela severidade dos achados — um termômetro rápido do estado do site;</li>
+    <li><strong>Relatório em HTML, JSON e Markdown</strong>, com cada achado acompanhado de prova de conceito reproduzível;</li>
+    <li><strong>Instruções de correção</strong> para cada vulnerabilidade, para o desenvolvedor corrigir sem adivinhar.</li>
+  </ul>
+  <p>Para você ter uma referência real: rodando a null_scan contra o meu próprio site, a nota foi <strong>84/100</strong> — bom, mas com pontos para melhorar. É assim que a leitura funciona: a nota mostra onde você está, e o relatório mostra exatamente o que corrigir.</p>
+  <figure style="margin:16px 0"><img src="relatorio-84.jpg" alt="Relatório de auditoria real da null_scan: nota de segurança 84 de 100, 5 vulnerabilidades encontradas no site null-rd.github.io" style="width:100%;max-width:520px;border-radius:12px;border:1px solid var(--line)"><figcaption style="color:var(--mut);font-size:13px;margin-top:8px">O relatório real da minha auditoria: 84/100, com cada achado detalhado e a correção indicada.</figcaption></figure>
+
+  <h2>Passo 4 — Corrija por severidade e reteste</h2>
+  <ol>
+    <li>Comece pelos achados de maior severidade do relatório;</li>
+    <li>Aplique a correção indicada para cada um;</li>
+    <li>Rode a varredura de novo, do mesmo jeito;</li>
+    <li>Confirme que os achados sumiram e que a nota subiu.</li>
+  </ol>
+  <p>Esse ciclo — testar, corrigir, retestar — é o coração de uma auditoria de verdade. Um teste único mostra o problema; o reteste prova que ele foi resolvido.</p>
+
+  <h2>E se a nota vier baixa?</h2>
+  <p>Nota baixa não é sentença: é mapa. Ela diz quais portas estão abertas e em que ordem fechar. Se os achados forem complexos demais para corrigir sozinho, a NullSec Labs faz a auditoria completa para você — com permissão do dono, relatório gratuito de 1 página para começar e reteste depois da correção, para provar que a falha fechou.</p>
+  <p><a class="btn" href="/#contato">Pedir uma auditoria do meu site</a> <a class="btn ghost" href="/null-scan.html">Conhecer a null_scan</a></p>
+
+  <h2>Divulgação responsável na prática</h2>
+  <div class="card">
+    <p>Testar com permissão e reportar com sigilo funciona: em dezembro de 2026, reportei uma exposição de dados por Directory Listing em sistema ligado à Unicamp (universidade estadual), e o caso foi corrigido em 21 dias. <a href="/caso-unicamp-divulgacao-responsavel.html">Leia o caso completo →</a></p>
+  </div>
+
+  <h2>Sobre o autor</h2>
+  <div class="author">
+    <img src="raposa.png" alt="Raposa do Vazio — mascote da NullSec Labs">
+    <p style="margin:0"><strong>null_rd</strong> é o pseudônimo operacional da <strong>NullSec Labs</strong>: pesquisador de Segurança da Informação e pentester white hat especializado em segurança ofensiva em aplicações web, OWASP Top 10 e automação de auditorias. <em>O vazio que observa — caça falhas, sem virar vilão.</em></p>
+  </div>
+
+  <p style="margin-top:16px">Conheça o perfil completo, o arsenal de ferramentas e os outros projetos:</p>
+  <p><a class="btn ghost" href="/">Conhecer null_rd e a NullSec Labs</a> <a class="btn ghost" href="https://github.com/null-rd" target="_blank" rel="noopener">GitHub</a></p>
+</main>
+<footer>
+  <p class="mono">null_rd@nullsec:~$ exit 0 — missão cumprida, sem dano colateral.</p>
+  <p style="margin-top:8px">© 2026 null_rd · NullSec Labs · Brasil</p>
+</footer>
+</body>
+</html>
